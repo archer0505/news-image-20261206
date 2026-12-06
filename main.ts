@@ -205,8 +205,8 @@ function scene(kind: string, x: number, y: number, w: number, h: number) {
 
 type Story = { n: number; place: string; title: string; body: string; why: string; tag: string; kind: string; lon: number; lat: number };
 const STORIES: Story[] = [
-  { n: 1, place: "PAKISTAN", title: "REKO DIQ MINE RESCUE", kind: "mine", lon: 62, lat: 29, tag: "REPORTED",
-    body: "Separatists stormed the copper-gold camp Fri night: 5 killed, 950+ secured, about 24 hostages held, incl. 2 Australians.",
+  { n: 1, place: "PAKISTAN", title: "REKO DIQ: 8 HOSTAGES DEAD", kind: "mine", lon: 62, lat: 29, tag: "CONFIRMED",
+    body: "Militants killed 8 hostages incl. 1 Australian, 2 South Africans; all 7 attackers killed, 1,300+ evacuated. Barrick halted work Sunday.",
     why: "WHY: a flagship mine is now a war zone." },
   { n: 2, place: "RUSSIA", title: "REDKINO PLANT STRUCK", kind: "drone", lon: 36, lat: 57, tag: "REPORTED",
     body: "Ukrainian missiles and drones reportedly hit the sanctioned plant overnight into Sunday: 10+ explosions there.",
@@ -223,8 +223,8 @@ const STORIES: Story[] = [
   { n: 6, place: "CHINA", title: "TUNNEL FIRE KILLS 26", kind: "tunnel", lon: 120, lat: 27, tag: "CONFIRMED",
     body: "A truck tyre fire in Fujian's Jikeng Tunnel late Friday trapped a bus: 26 dead, 10 hurt, 5 detained, probe ordered.",
     why: "WHY: deadliest tunnel fire in years." },
-  { n: 7, place: "MARKETS", title: "BITCOIN NEAR $43,361", kind: "coin", lon: -74, lat: 40, tag: "CONFIRMED",
-    body: "Bitcoin traded at $43,361 early Sunday UTC after Friday's plunge below $42,000, its lowest since Jan 2024.",
+  { n: 7, place: "MARKETS", title: "BITCOIN REBOUNDS $46,609", kind: "coin", lon: -74, lat: 40, tag: "CONFIRMED",
+    body: "Bitcoin bounced to $46,609 by 12:37 UTC Sunday after Saturday's $40,833 low, still down about 26% in a week on quantum fears.",
     why: "WHY: crypto's floor is being tested." },
   { n: 8, place: "ABU DHABI", title: "F1 FINALE ON SUNDAY", kind: "car", lon: 54, lat: 24, tag: "SCHEDULED",
     body: "Season finale 13:00 UTC, 58 laps at Yas Marina. Hadjar took shock maiden pole; Antonelli joins F1's youngest front row.",
@@ -235,22 +235,19 @@ const STORIES: Story[] = [
   { n: 10, place: "DOHA", title: "MI6 WARNS ON AI RISKS", kind: "eye", lon: 51, lat: 25, tag: "CONFIRMED",
     body: "Spy chief Metreweli told Doha Forum Saturday AI brings catastrophic risks: chem, bio and autonomous weapons.",
     why: "WHY: spies now fear algorithms most." },
-  { n: 11, place: "GREECE", title: "TAX PORTAL HACKED", kind: "shield", lon: 24, lat: 38, tag: "REPORTED",
-    body: "myAADE went offline 3 hours Saturday after a cyberattack on core government systems. No confirmed data leak.",
-    why: "WHY: tax data for a nation was exposed." },
-  { n: 12, place: "AUSTRALIA", title: "HEATWAVE, FIRE DANGER", kind: "sun", lon: 151, lat: -34, tag: "CONFIRMED",
-    body: "Southeast endured a second heatwave day Saturday; high bushfire danger incl. Sydney, high-30s in western NSW, El Nino.",
-    why: "WHY: a hard fire summer is starting." },
-  { n: 13, place: "TEXAS", title: "ICE SHOOTING FALLOUT", kind: "scales", lon: -98, lat: 29, tag: "REPORTED",
-    body: "A Honduran man shot by ICE in San Antonio Friday is critical but stable, advocates said Saturday. Accounts differ; Texas leaders demand answers.",
-    why: "WHY: deportation raids keep turning violent." },
+  { n: 11, place: "GAMBIA", title: "BARROW NEARS THIRD TERM", kind: "scales", lon: -17, lat: 13, tag: "REPORTED",
+    body: "With 64% reported by 10:00 GMT Sunday, President Barrow led on 49.9% to Darboe's 27.9%. Official declaration still awaited.",
+    why: "WHY: marble voting may keep him in power." },
+  { n: 12, place: "AUSTRALIA", title: "SURFER KILLED BY SHARK", kind: "sun", lon: 150, lat: -36, tag: "CONFIRMED",
+    body: "A 22-year-old surfer was killed Sunday morning at Handkerchief Beach, NSW, the area's first fatal attack on record. Beaches closed.",
+    why: "WHY: fifth fatal shark attack this year." },
+  { n: 13, place: "GAZA CITY", title: "HAMAS MILITARY CHIEF KILLED", kind: "drone", lon: 34, lat: 31, tag: "CONFIRMED",
+    body: "Israel and Hamas said Nafiz Sobaih, head of Hamas's armed wing for six months, died in a pre-dawn Sunday airstrike; six killed in all.",
+    why: "WHY: fifth Hamas commander lost since 2023." },
 ];
 
 const BRIEFS: string[] = [
   "TIANWEN-2: China sampled asteroid Kamo'oalewa Sat, a first",
-  "LAGARDE picked to chair Davos forum from late Mar 2027",
-  "WALTZ named White House press secretary, starts 1 Jan",
-  "NEW YORK marches for chef Jacky Liang, died Fri",
   "WBBL: Sydney Sixers win final by 1 wicket, 1 ball left",
   "MARSEILLE blast kills Brit student, 21; four injured",
   "NVIDIA delays 10-Q, cites material control weaknesses",
@@ -260,13 +257,16 @@ const BRIEFS: string[] = [
   "HOUTHI missile hits Farasan port pier, limited damage",
   "TANKER hit east of Dibba, engine-room fire, crew hurt",
   "GUTERRES in Doha: no stability without Palestine state",
-  "CIA chief: US does not need a peace deal with Iran",
+  "MACHADO convoy pelted with stones Sat; no one hurt",
+  "GREECE tax portal hacked Sat, offline 3 hours",
+  "AUSTRALIA heatwave: high fire danger incl. Sydney",
+  "TEXAS: man shot by ICE critical but stable Sat",
   "PREMIER LEAGUE Sun: Newcastle-Sunderland, Spurs-Arsenal",
   "NFL Sunday: 12 games, Texans at Steelers at night",
   "SAT SCORES: Man Utd 3-1 Coventry, Brentford 1-1 City",
   "HIV SHOT: generic lenacapavir $40/yr reaches Zambia",
   "GAZA: 150,000 aid tents stuck outside, awaiting entry",
-  "F2 finale at Yas Marina Sun, Dunne leads by 6 points",
+  "F2: Ireland's Dunne champion as Tsolov crashes lap 1",
 ];
 
 // ---- page ----
@@ -280,13 +280,13 @@ drawText(620, 18, "SUNDAY", WHITE, 3);
 drawText(620, 44, "6 DECEMBER 2026", WHITE, 2);
 drawText(848, 18, "34 STORIES", GOLD, 2);
 drawText(848, 40, "ONE IMAGE", WHITE, 2);
-drawText(848, 58, "EARLY EDITION", SKY, 1);
+drawText(848, 58, "EVENING EDITION", SKY, 1);
 // UTC timeline
 rect(0, 96, W, 30, LIGHT);
 drawText(16, 104, "UTC", RED, 2);
 const ticks: [string, string][] = [
-  ["00:41", "REDKINO HIT"], ["01:00", "GAZA STORM"], ["01:52", "BTC $43,361"],
-  ["09:15", "F2 FINALE"], ["13:00", "F1 FINALE"], ["14:00", "DERBIES"],
+  ["00:41", "REDKINO HIT"], ["DAWN", "HAMAS CHIEF"], ["10:00", "GAMBIA COUNT"],
+  ["AM", "DUNNE F2 CHAMP"], ["13:00", "F1 FINALE"], ["14:00", "DERBIES"],
   ["16:30", "SPURS-ARSENAL"], ["02:00 MON", "WALL ST 23/5"],
 ];
 ticks.forEach(([t, s], i) => {
@@ -299,8 +299,8 @@ ticks.forEach(([t, s], i) => {
 rect(0, 126, W, 40, WHITE);
 frame(0, 126, W, 40, GREY, 1);
 const nums: [string, string][] = [
-  ["13", "KILLED IN 2009"], ["62", "PLATEAU DEAD"], ["26", "TUNNEL DEAD"],
-  ["103,630", "GAZA TENTS HIT"], ["$43,361", "BITCOIN SUN"], ["23/5", "WALL ST HOURS"],
+  ["13", "KILLED IN 2009"], ["8", "REKO DIQ DEAD"], ["62", "PLATEAU DEAD"],
+  ["103,630", "GAZA TENTS HIT"], ["$46,609", "BITCOIN 12:37 UTC"], ["49.9%", "BARROW, 64% IN"],
 ];
 nums.forEach(([n, s], i) => {
   const x = 24 + i * 168;
